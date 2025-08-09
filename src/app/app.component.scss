@@ -1,0 +1,36 @@
+.chat-box {
+    width: 30%;
+    height: auto;
+    border-left: 1px solid black;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.chat-logs {
+    height:20vh;
+}
+
+.text-box {
+    height: 5vh;
+    width: 100%;
+    text-align: center;
+    font-size:large;
+}
+
+.container {
+    height: 100vh; 
+    width: 100vw;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    padding: 20%;
+    border: 1px solid black
+}
+
+.wordle-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
