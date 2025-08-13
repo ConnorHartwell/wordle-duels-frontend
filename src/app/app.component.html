@@ -1,10 +1,10 @@
 <div class="container">
   <div class="wordle-container">
-    <wordle-container [letters]="(currentWord$ | async) || []" targetWord="truth"></wordle-container>
+    <wordle-container [letters]="(currentWord$ | async) || []"></wordle-container>
     <wordley-keyboard [keyboard]="(keyboardLayout$ | async) || []"></wordley-keyboard>
   </div>
   <div class="chat-box">
-    <div class="chat-logs"></div>
+    <div class="h-20"></div>
     <input class="text-box" type="text" [(ngModel)]="textInput" (keypress)="handleKeyPress($event)" maxlength="5"/>
   </div>
 </div>
