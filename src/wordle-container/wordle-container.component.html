@@ -1,11 +1,10 @@
 <div class="wordle-container">
     
     @for (letter of letters; track letter.index) {
-        <div class="letter-container" [ngClass]="{
+        <div class="letter-container m-2 rounded-md w-16" *ngIf="letter.color !== 'white'" [ngClass]="{
             'green': letter.color === 'green', 
             'yellow': letter.color === 'yellow', 
-            'black': letter.color === 'black', 
-            'white':letter.color === 'white'
+            'black': letter.color === 'black'
             }">
             <span class="letter">
                 {{letter.character}}
