@@ -10,7 +10,7 @@ type MessageType =
 
 interface IncomingMessage {
   type: MessageType;
-  message: string;
+  message: unknown;
 }
 
 @Injectable()
@@ -23,8 +23,7 @@ export class SocketService {
   constructor(private wordleService: WordleService) {
     this.socket = this.establishConnection();
     this.socket.addEventListener('message', (message) => {
-      console.log(message.data);
-      this.receiveMessage(message.data);
+      this.receiveMessage(JSON.parse(message.data));
     });
   }
 
@@ -41,13 +40,13 @@ export class SocketService {
       case 'message':
         break;
       case 'letterStates':
-        this.wordleState$.next(JSON.parse(data.message));
+        this.wordleState$.next(data.message as WordleLetter[]);
         break;
       case 'keyboardLayout':
-        this.keyboardState$.next(JSON.parse(data.message));
+        this.keyboardState$.next(data.message as Letter[][]);
         break;
       case 'previousGuesses':
-        this.previousGuesses$.next(JSON.parse(data.message));
+        this.previousGuesses$.next(data.message as WordleLetter[][]);
         break;
     }
   }
