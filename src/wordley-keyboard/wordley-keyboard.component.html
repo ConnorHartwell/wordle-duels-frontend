@@ -2,7 +2,7 @@
     @for (row of keyboard; track row) {
         <div class="keyboard-row">
             @for (key of row; track key) {
-                <div class="letter-container" [ngClass]="{
+                <div class="letter-container rounded-md" [ngClass]="{
                 'green': key.color === 'green', 
                 'yellow': key.color === 'yellow', 
                 'black': key.color === 'black', 

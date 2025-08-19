@@ -1,7 +1,5 @@
 import { Injectable } from "@angular/core";
-import wordList from "../word-list.json"
-import availableAnswerList from "../available-answer-list.json"
-import { BehaviorSubject, Subject } from "rxjs";
+import { BehaviorSubject } from "rxjs";
 type LetterColor = "white" | "black" | "yellow" | "green" | "grey"
 
 export type Letter = {
@@ -35,7 +33,6 @@ export class WordleService {
 
     public setKeyboardLayout(letters: Letter[]): Letter[][] {
         if(letters) {
-            //ISSUE: letters might not be an array here, follow back to socket
             console.log(letters)
             return this.keyboardStructure.map(keyRow => keyRow.map(key => ({character: key, color: letters.find(k => k.character === key)?.color ?? "white"})))
         }
