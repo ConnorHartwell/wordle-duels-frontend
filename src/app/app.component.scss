@@ -1,32 +1,27 @@
-.chat-box {
-    width: 30%;
-    height: auto;
-    border-left: 1px solid black;
-    display: flex;
-    justify-content: space-between;
-    flex-direction: column;
-}
-
-
-.text-box {
-    height: 5vh;
-    width: 100%;
-    text-align: center;
-    font-size:large;
-}
-
 .container {
-    height: 100vh; 
-    width: 100vw;
-    display: flex;
-    justify-content: space-between;
-    flex-direction: row;
-    border: 1px solid black
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  border: 1px solid black;
 }
 
 .wordle-container {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    flex-direction: column;
+  -webkit-mask-image: -webkit-gradient(
+    linear,
+    left top,
+    left bottom,
+    from(black),
+    to(transparent)
+  );
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  mask-image: -webkit-gradient(
+    linear,
+    left top,
+    left bottom,
+    from(black),
+    to(transparent)
+  );
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
 }
