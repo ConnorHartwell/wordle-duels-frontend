@@ -1,49 +1,57 @@
-import { Injectable } from "@angular/core";
-import { BehaviorSubject } from "rxjs";
-type LetterColor = "white" | "black" | "yellow" | "green" | "grey"
+import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+type LetterColor = 'white' | 'black' | 'yellow' | 'green' | 'grey';
 
 export type Letter = {
-    character: string
-    color: LetterColor
-}
+  character: string;
+  color: LetterColor;
+};
 
-export type WordleLetter = Letter & { index: number }
+export type WordleLetter = Letter & { index: number };
 
 @Injectable()
 export class WordleService {
-    public letterStates = new BehaviorSubject<WordleLetter[]>([])
-    public keyboardLayout = new BehaviorSubject<Letter[][]>([])
-    
-    
-    
-    private keyboardStructure: string[][] = [
-                                    ["q","w","e","r","t","y","i","u","o","p"],
-                                    ["a","s","d","f","g","h","k","l"],
-                                    ["z","x","c","v","b","n","m"]
-                                ];
+  public letterStates = new BehaviorSubject<WordleLetter[]>([]);
+  public keyboardLayout = new BehaviorSubject<Letter[][]>([]);
 
-    constructor() {
-        this.letterStates.next(this.getDefaultLetters())
-    }
+  private keyboardStructure: string[][] = [
+    ['q', 'w', 'e', 'r', 't', 'y', 'i', 'u', 'o', 'p'],
+    ['a', 's', 'd', 'f', 'g', 'h', 'k', 'l'],
+    ['z', 'x', 'c', 'v', 'b', 'n', 'm'],
+  ];
 
-    private getDefaultAvailableKeys(): Letter[] {
-        const keyboardKeys = this.keyboardStructure.flatMap(x => x);
-        return keyboardKeys.map(x => ({character: x, color: "white"}));
-    }
+  constructor() {
+    this.letterStates.next(this.getDefaultLetters());
+  }
 
-    public setKeyboardLayout(letters: Letter[]): Letter[][] {
-        if(letters) {
-            console.log(letters)
-            return this.keyboardStructure.map(keyRow => keyRow.map(key => ({character: key, color: letters.find(k => k.character === key)?.color ?? "white"})))
-        }
-        else {
-            return this.setKeyboardLayout(this.getDefaultAvailableKeys())
-        }
-    }
+  private getDefaultAvailableKeys(): Letter[] {
+    const keyboardKeys = this.keyboardStructure.flatMap((x) => x);
+    return keyboardKeys.map((x) => ({ character: x, color: 'white' }));
+  }
 
-    public getDefaultLetters(): WordleLetter[] {
-        const initialLetterStates = new Array(5).fill({character: "", color: "white"})
-        const mappedArray = initialLetterStates.map((letter, index) => ({ ...letter, index}))
-        return mappedArray
+  public setKeyboardLayout(letters: Letter[]): Letter[][] {
+    if (letters) {
+      console.log(letters);
+      return this.keyboardStructure.map((keyRow) =>
+        keyRow.map((key) => ({
+          character: key,
+          color: letters.find((k) => k.character === key)?.color ?? 'white',
+        }))
+      );
+    } else {
+      return this.setKeyboardLayout(this.getDefaultAvailableKeys());
     }
+  }
+
+  public getDefaultLetters(): WordleLetter[] {
+    const initialLetterStates = new Array(5).fill({
+      character: '',
+      color: 'white',
+    });
+    const mappedArray = initialLetterStates.map((letter, index) => ({
+      ...letter,
+      index,
+    }));
+    return mappedArray;
+  }
 }

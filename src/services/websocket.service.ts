@@ -2,33 +2,33 @@ import { Injectable } from '@angular/core';
 import { Letter, WordleLetter, WordleService } from './wordle.service';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { ChatMessage } from '../components/chat-box/chat-box.component';
-const mockData = [
-  {
-    index: 0,
-    character: 'd',
-    color: 'black',
-  },
-  {
-    index: 1,
-    character: 'u',
-    color: 'black',
-  },
-  {
-    index: 2,
-    character: 'm',
-    color: 'black',
-  },
-  {
-    index: 3,
-    character: 'm',
-    color: 'black',
-  },
-  {
-    index: 4,
-    character: 'y',
-    color: 'green',
-  },
-];
+// const mockData = [
+//   {
+//     index: 0,
+//     character: 'd',
+//     color: 'black',
+//   },
+//   {
+//     index: 1,
+//     character: 'u',
+//     color: 'black',
+//   },
+//   {
+//     index: 2,
+//     character: 'm',
+//     color: 'black',
+//   },
+//   {
+//     index: 3,
+//     character: 'm',
+//     color: 'black',
+//   },
+//   {
+//     index: 4,
+//     character: 'y',
+//     color: 'green',
+//   },
+// ];
 type MessageType =
   | 'chat-message'
   | 'letterStates'
@@ -49,7 +49,7 @@ export class SocketService {
   public wordleState$: Subject<WordleLetter[]> = new Subject();
   public keyboardState$: Subject<Letter[]> = new Subject();
   public previousGuesses$: Subject<WordleLetter[][]> = new BehaviorSubject(
-    new Array(5).fill(mockData)
+    [] as WordleLetter[][]
   );
   public messages$: Subject<ChatMessage> = new Subject();
 
@@ -100,13 +100,15 @@ export class SocketService {
   }
 
   private receiveMessage(data: Message) {
+    console.log(data);
     switch (data.type) {
       case 'chat-message':
         const { userName, message } = data;
         this.messages$.next({ userName, message } as ChatMessage);
         break;
       case 'letterStates':
-        this.wordleState$.next(data.message as WordleLetter[]);
+        const letterStates = JSON.parse(String(data.message));
+        this.wordleState$.next(letterStates);
         break;
       case 'keyboardLayout':
         this.keyboardState$.next(data.message as Letter[]);

@@ -6,11 +6,7 @@
       <wordle-container
         [letters]="(currentWord$ | async) || []"
       ></wordle-container>
-      @for (guess of previousGuesses | async; track $index) {
-      <wordle-container [letters]="guess"></wordle-container>
-      }
     </div>
-    <wordley-keyboard></wordley-keyboard>
   </div>
   <chat-box></chat-box>
 </div>

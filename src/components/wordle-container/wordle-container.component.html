@@ -1,5 +1,5 @@
 <div class="h-24 flex flex-row">
-  @for (letter of letters; track letter.index) {
+  @for (letter of letters; track $index) {
   <div
     class="flex justify-center items-center m-1 rounded-md w-12"
     *ngIf="letter.color !== 'white'"
