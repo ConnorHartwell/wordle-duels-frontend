@@ -1,0 +1,27 @@
+<div class="p-20">
+  <div class="w-full flex flex-col gap-5">
+    <div>
+      <h2 class="permanent-marker-regular text-white">Name:</h2>
+      <input
+        class="p-2 border w-full rounded-xl border-black h-10"
+        type="text"
+        [(ngModel)]="name"
+        maxlength="15"
+      />
+    </div>
+    <div>
+      <h2 class="permanent-marker-regular text-white">Room Code:</h2>
+      <input
+        class="p-2 border w-full rounded-xl border-black h-10"
+        type="text"
+        [(ngModel)]="roomCode"
+      />
+    </div>
+    <button
+      class="permanent-marker-regular mt-10 h-full p-2 rounded-xl cursor-pointer bg-green-500"
+      (click)="joinRoom()"
+    >
+      JOIN ROOM >>
+    </button>
+  </div>
+</div>

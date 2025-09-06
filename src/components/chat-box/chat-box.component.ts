@@ -1,17 +1,13 @@
 import { AsyncPipe, NgClass } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule, NgModel } from '@angular/forms';
-import { SocketService } from '../services/websocket.service';
-import {
-  BehaviorSubject,
-  Observable,
-  Subject,
-  combineLatest,
-  map,
-  mergeMap,
-  of,
-  startWith,
-} from 'rxjs';
+import { SocketService } from '../../services/websocket.service';
+import { BehaviorSubject } from 'rxjs';
+
+export interface ChatMessage {
+  userName: string;
+  message: string;
+}
 
 @Component({
   selector: 'chat-box',
@@ -23,12 +19,16 @@ import {
 export class ChatBoxComponent implements OnInit {
   textInput = '';
 
-  messages$: BehaviorSubject<string[]> = new BehaviorSubject([] as string[]);
+  messages$: BehaviorSubject<ChatMessage[]> = new BehaviorSubject(
+    [] as ChatMessage[]
+  );
   constructor(private socketService: SocketService) {}
 
   ngOnInit(): void {
-    this.socketService.messages$.subscribe((message) => {
-      this.messages$.next(this.messages$.value.concat(message));
+    this.socketService.messages$.subscribe((message: ChatMessage) => {
+      const messages = [...this.messages$.value];
+      messages.unshift(message);
+      this.messages$.next(messages);
     });
   }
 

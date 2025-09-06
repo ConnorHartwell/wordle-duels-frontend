@@ -1,46 +1,109 @@
 import { Injectable } from '@angular/core';
 import { Letter, WordleLetter, WordleService } from './wordle.service';
-import { Subject } from 'rxjs';
-
+import { BehaviorSubject, Subject } from 'rxjs';
+import { ChatMessage } from '../components/chat-box/chat-box.component';
+const mockData = [
+  {
+    index: 0,
+    character: 'd',
+    color: 'black',
+  },
+  {
+    index: 1,
+    character: 'u',
+    color: 'black',
+  },
+  {
+    index: 2,
+    character: 'm',
+    color: 'black',
+  },
+  {
+    index: 3,
+    character: 'm',
+    color: 'black',
+  },
+  {
+    index: 4,
+    character: 'y',
+    color: 'green',
+  },
+];
 type MessageType =
-  | 'message'
+  | 'chat-message'
   | 'letterStates'
   | 'keyboardLayout'
-  | 'previousGuesses';
+  | 'previousGuesses'
+  | 'joinRoom';
 
-interface IncomingMessage {
+interface Message {
   type: MessageType;
+  room: string;
+  userName: string;
   message: unknown;
 }
 
 @Injectable({ providedIn: 'root' })
 export class SocketService {
-  socket: WebSocket;
+  socket: Promise<WebSocket>;
   public wordleState$: Subject<WordleLetter[]> = new Subject();
   public keyboardState$: Subject<Letter[]> = new Subject();
-  public previousGuesses$: Subject<WordleLetter[][]> = new Subject();
-  public messages$: Subject<string> = new Subject();
+  public previousGuesses$: Subject<WordleLetter[][]> = new BehaviorSubject(
+    new Array(5).fill(mockData)
+  );
+  public messages$: Subject<ChatMessage> = new Subject();
 
-  constructor(private wordleService: WordleService) {
+  private name: string;
+  private roomCode: string;
+
+  constructor() {
     this.socket = this.establishConnection();
-    this.socket.addEventListener('message', (message) => {
+  }
+
+  private async establishConnection(): Promise<WebSocket> {
+    return new Promise(function (resolve, reject) {
+      const server = new WebSocket('ws://localhost:443');
+      server.onopen = function (ws) {
+        resolve(server);
+      };
+      server.onerror = function (err) {
+        reject(err);
+      };
+    });
+  }
+
+  public async joinRoom(userName: string, roomName: string) {
+    const message: Message = {
+      type: 'joinRoom',
+      userName,
+      room: roomName,
+      message: '',
+    };
+    this.name = userName;
+    this.roomCode = roomName;
+    const socket = await this.socket;
+    socket.send(JSON.stringify(message));
+    socket.addEventListener('message', (message) => {
       this.receiveMessage(JSON.parse(message.data));
     });
   }
 
-  private establishConnection(): WebSocket {
-    return new WebSocket('ws://localhost:443');
+  public async sendMessageToServer(message: string) {
+    const socket = await this.socket;
+    const messagePayload: Message = {
+      type: 'chat-message',
+      userName: this.name,
+      room: this.roomCode,
+      message,
+    };
+    socket.send(JSON.stringify(messagePayload));
   }
 
-  public sendMessageToServer(message: string) {
-    this.socket.send(message);
-  }
-
-  private receiveMessage(data: IncomingMessage) {
-    console.log('message received:', data);
+  private receiveMessage(data: Message) {
     switch (data.type) {
-      case 'message':
-        this.messages$.next(data.message as string);
+      case 'chat-message':
+        const { userName, message } = data;
+        this.messages$.next({ userName, message } as ChatMessage);
         break;
       case 'letterStates':
         this.wordleState$.next(data.message as WordleLetter[]);
@@ -49,7 +112,7 @@ export class SocketService {
         this.keyboardState$.next(data.message as Letter[]);
         break;
       case 'previousGuesses':
-        this.previousGuesses$.next(data.message as WordleLetter[][]);
+        console.log(data.message);
         break;
     }
   }

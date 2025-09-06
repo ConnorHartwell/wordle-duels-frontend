@@ -1,8 +1,8 @@
 import { AsyncPipe, NgClass } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { Letter, WordleService } from '../services/wordle.service';
+import { Letter, WordleService } from '../../services/wordle.service';
 import { Observable, map, of, tap } from 'rxjs';
-import { SocketService } from '../services/websocket.service';
+import { SocketService } from '../../services/websocket.service';
 
 @Component({
   selector: 'wordley-keyboard',

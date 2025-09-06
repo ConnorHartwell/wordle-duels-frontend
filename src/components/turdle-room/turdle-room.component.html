@@ -1,14 +1,12 @@
-<div
-  class="h-screen w-screen flex justify-between py-32 px-32 bg-slate-600 gap-5"
->
+<div class="flex h-full gap-5">
   <div
-    class="max-h-full w-full flex flex-col items-center justify-between bg-white rounded-xl"
+    class="flex flex-col gap-2 items-center justify-between bg-white rounded-xl px-5"
   >
-    <div class="overflow-auto">
+    <div class="overflow-auto wordle-container">
       <wordle-container
         [letters]="(currentWord$ | async) || []"
       ></wordle-container>
-      @for (guess of previousGuesses | async; track guess) {
+      @for (guess of previousGuesses | async; track $index) {
       <wordle-container [letters]="guess"></wordle-container>
       }
     </div>
