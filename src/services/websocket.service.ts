@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Letter, WordleLetter, WordleService } from './wordle.service';
+import { Letter, WordleLetter, WordleService, LetterColor } from './wordle.service';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { ChatMessage } from '../components/chat-box/chat-box.component';
 // const mockData = [
@@ -31,9 +31,9 @@ import { ChatMessage } from '../components/chat-box/chat-box.component';
 // ];
 type MessageType =
   | 'chat-message'
-  | 'letterStates'
+  | 'bestGuess'
   | 'keyboardLayout'
-  | 'previousGuesses'
+  | 'lastGuess'
   | 'joinRoom';
 
 interface Message {
@@ -47,9 +47,9 @@ interface Message {
 export class SocketService {
   socket: Promise<WebSocket>;
   public wordleState$: Subject<WordleLetter[]> = new Subject();
-  public keyboardState$: Subject<Letter[]> = new Subject();
-  public previousGuesses$: Subject<WordleLetter[][]> = new BehaviorSubject(
-    [] as WordleLetter[][]
+  public keyboardState$: Subject<Map<string, LetterColor>> = new Subject();
+  public lastGuess$: Subject<WordleLetter[]> = new BehaviorSubject(
+    [] as WordleLetter[]
   );
   public messages$: Subject<ChatMessage> = new Subject();
 
@@ -106,15 +106,18 @@ export class SocketService {
         const { userName, message } = data;
         this.messages$.next({ userName, message } as ChatMessage);
         break;
-      case 'letterStates':
+      case 'bestGuess':
         const letterStates = JSON.parse(String(data.message));
         this.wordleState$.next(letterStates);
         break;
       case 'keyboardLayout':
-        this.keyboardState$.next(data.message as Letter[]);
+        const keyboardData = JSON.parse(String(data.message)) as Record<string, LetterColor>;
+        const keyboardMap = new Map(Object.entries(keyboardData));
+        this.keyboardState$.next(keyboardMap);
         break;
-      case 'previousGuesses':
-        console.log(data.message);
+      case 'lastGuess':
+        const lastGuess = JSON.parse(String(data.message));
+        this.lastGuess$.next(lastGuess);
         break;
     }
   }

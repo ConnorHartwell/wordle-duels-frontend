@@ -1,6 +1,10 @@
 import { AsyncPipe, NgClass } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { Letter, WordleService } from '../../services/wordle.service';
+import {
+  Letter,
+  LetterColor,
+  WordleService,
+} from '../../services/wordle.service';
 import { Observable, map, of, tap } from 'rxjs';
 import { SocketService } from '../../services/websocket.service';
 
@@ -22,7 +26,10 @@ export class WordleyKeyboardComponent implements OnInit {
   ngOnInit(): void {
     console.log('init');
     this.keyboardLayout$ = this.socketService.keyboardState$.pipe(
-      map((letters: Letter[]) => this.wordleService.setKeyboardLayout(letters))
+      tap((keyboardMap) => console.log(keyboardMap)),
+      map((keyboardMap: Map<string, LetterColor>) =>
+        this.wordleService.setKeyboardLayout(keyboardMap)
+      )
     );
   }
 }

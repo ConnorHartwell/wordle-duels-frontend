@@ -34,7 +34,7 @@ export class ChatBoxComponent implements OnInit {
 
   handleKeyPress(key: KeyboardEvent) {
     if (key.code === 'Enter') {
-      this.socketService.sendMessageToServer(this.textInput.toUpperCase());
+      this.socketService.sendMessageToServer(this.textInput);
       this.textInput = '';
     }
   }

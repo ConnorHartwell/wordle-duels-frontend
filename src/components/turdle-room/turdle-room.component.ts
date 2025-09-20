@@ -26,7 +26,7 @@ export class TurdleRoom implements OnInit {
   private route = inject(ActivatedRoute);
 
   currentWord$: Observable<WordleLetter[]> = of([] as WordleLetter[]);
-  previousGuesses: Observable<WordleLetter[][]> = of([] as WordleLetter[][]);
+  lastGuess$: Observable<WordleLetter[]> = of([] as WordleLetter[]);
 
   constructor(private socketService: SocketService, private router: Router) {}
 
@@ -38,6 +38,6 @@ export class TurdleRoom implements OnInit {
       this.socketService.joinRoom(params['name'], params['roomCode']);
     });
     this.currentWord$ = this.socketService.wordleState$;
-    this.previousGuesses = this.socketService.previousGuesses$;
+    this.lastGuess$ = this.socketService.lastGuess$;
   }
 }

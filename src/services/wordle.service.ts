@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-type LetterColor = 'white' | 'black' | 'yellow' | 'green' | 'grey';
+export type LetterColor = 'white' | 'black' | 'yellow' | 'green' | 'grey';
 
 export type Letter = {
   character: string;
@@ -29,17 +29,21 @@ export class WordleService {
     return keyboardKeys.map((x) => ({ character: x, color: 'white' }));
   }
 
-  public setKeyboardLayout(letters: Letter[]): Letter[][] {
-    if (letters) {
-      console.log(letters);
+  public setKeyboardLayout(keyboardMap: Map<string, LetterColor>): Letter[][] {
+    if (keyboardMap && keyboardMap.size > 0) {
       return this.keyboardStructure.map((keyRow) =>
         keyRow.map((key) => ({
           character: key,
-          color: letters.find((k) => k.character === key)?.color ?? 'white',
+          color: keyboardMap.get(key) ?? 'white',
         }))
       );
     } else {
-      return this.setKeyboardLayout(this.getDefaultAvailableKeys());
+      return this.keyboardStructure.map((keyRow) =>
+        keyRow.map((key) => ({
+          character: key,
+          color: 'white',
+        }))
+      );
     }
   }
 

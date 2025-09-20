@@ -2,11 +2,15 @@
   <div
     class="flex flex-col gap-2 items-center justify-between bg-white rounded-xl px-5"
   >
-    <div class="overflow-auto wordle-container">
+    <div class="overflow-auto flex flex-col justify-center">
       <wordle-container
         [letters]="(currentWord$ | async) || []"
       ></wordle-container>
+      <wordle-container
+        [letters]="(lastGuess$ | async) || []"
+      ></wordle-container>
     </div>
+    <wordley-keyboard></wordley-keyboard>
   </div>
   <chat-box></chat-box>
 </div>
