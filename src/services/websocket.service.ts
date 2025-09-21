@@ -34,6 +34,8 @@ type MessageType =
   | 'bestGuess'
   | 'keyboardLayout'
   | 'lastGuess'
+  | 'previousGuesses'
+  | 'gameWon'
   | 'joinRoom';
 
 interface Message {
@@ -50,6 +52,9 @@ export class SocketService {
   public keyboardState$: Subject<Map<string, LetterColor>> = new Subject();
   public lastGuess$: Subject<WordleLetter[]> = new BehaviorSubject(
     [] as WordleLetter[]
+  );
+  public previousGuesses$: Subject<WordleLetter[][]> = new BehaviorSubject(
+    [] as WordleLetter[][]
   );
   public messages$: Subject<ChatMessage> = new Subject();
 
@@ -118,6 +123,14 @@ export class SocketService {
       case 'lastGuess':
         const lastGuess = JSON.parse(String(data.message));
         this.lastGuess$.next(lastGuess);
+        break;
+      case 'previousGuesses':
+        const previousGuesses = JSON.parse(String(data.message));
+        this.previousGuesses$.next(previousGuesses);
+        break;
+      case 'gameWon':
+        this.lastGuess$.next([]);
+        this.previousGuesses$.next([]);
         break;
     }
   }
