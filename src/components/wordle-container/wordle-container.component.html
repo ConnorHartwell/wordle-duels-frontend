@@ -1,15 +1,15 @@
-<div class="h-24 flex flex-row">
+<div class="h-24 flex flex-row justify-center">
   @for (letter of letters; track $index) {
   <div
-    class="flex justify-center items-center m-1 rounded-md w-12"
-    *ngIf="letter.color !== 'white'"
+    class="flex justify-center items-center m-1 rounded-md w-12 text-5xl font-bold text-white"
     [ngClass]="{
-      green: letter.color === 'green',
-      yellow: letter.color === 'yellow',
-      black: letter.color === 'black'
+      'bg-green-600': letter.color === 'green',
+      'bg-yellow-500': letter.color === 'yellow',
+      'bg-gray-500': letter.color === 'black',
+      'bg-white border border-gray-400 text-black': letter.color === 'white'
     }"
   >
-    <span class="text-white text-3xl font-bold">
+    <span class="text-inherit">
       {{ letter.character }}
     </span>
   </div>

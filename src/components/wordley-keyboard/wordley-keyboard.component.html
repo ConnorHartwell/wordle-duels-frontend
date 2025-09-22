@@ -1,17 +1,17 @@
-<div class="keyboard-container">
+<div class="flex flex-col gap-1">
   @for (row of keyboardLayout$ | async; track row) {
-  <div class="keyboard-row">
+  <div class="flex justify-center">
     @for (key of row; track key) {
     <div
-      class="letter-container rounded-md"
+      class="flex justify-center items-center w-12 aspect-[1/1.5] text-2xl font-bold rounded-md m-0.5 text-center h-fit"
       [ngClass]="{
-        green: key.color === 'green',
-        yellow: key.color === 'yellow',
-        black: key.color === 'black',
-        white: key.color === 'white'
+        'bg-green-600 text-white': key.color === 'green',
+        'bg-yellow-500 text-white': key.color === 'yellow',
+        'bg-gray-500 text-white': key.color === 'black',
+        'bg-gray-300 text-black': key.color === 'white'
       }"
     >
-      <span class="letter">
+      <span class="text-inherit">
         {{ key.character }}
       </span>
     </div>

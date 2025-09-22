@@ -1,5 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Letter, WordleLetter, WordleService, LetterColor } from './wordle.service';
+import {
+  Letter,
+  WordleLetter,
+  WordleService,
+  LetterColor,
+} from './wordle.service';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { ChatMessage } from '../components/chat-box/chat-box.component';
 // const mockData = [
@@ -36,7 +41,13 @@ type MessageType =
   | 'lastGuess'
   | 'previousGuesses'
   | 'gameWon'
+  | 'scores'
   | 'joinRoom';
+
+export interface PlayerScore {
+  username: string;
+  score: number;
+}
 
 interface Message {
   type: MessageType;
@@ -55,6 +66,9 @@ export class SocketService {
   );
   public previousGuesses$: Subject<WordleLetter[][]> = new BehaviorSubject(
     [] as WordleLetter[][]
+  );
+  public scores$: Subject<PlayerScore[]> = new BehaviorSubject(
+    [] as PlayerScore[]
   );
   public messages$: Subject<ChatMessage> = new Subject();
 
@@ -116,7 +130,10 @@ export class SocketService {
         this.wordleState$.next(letterStates);
         break;
       case 'keyboardLayout':
-        const keyboardData = JSON.parse(String(data.message)) as Record<string, LetterColor>;
+        const keyboardData = JSON.parse(String(data.message)) as Record<
+          string,
+          LetterColor
+        >;
         const keyboardMap = new Map(Object.entries(keyboardData));
         this.keyboardState$.next(keyboardMap);
         break;
@@ -131,6 +148,10 @@ export class SocketService {
       case 'gameWon':
         this.lastGuess$.next([]);
         this.previousGuesses$.next([]);
+        break;
+      case 'scores':
+        const scores = JSON.parse(String(data.message)) as PlayerScore[];
+        this.scores$.next(scores);
         break;
     }
   }

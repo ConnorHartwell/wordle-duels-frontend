@@ -1,11 +1,12 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { WordleLetter, WordleService } from '../../services/wordle.service';
-import { SocketService } from '../../services/websocket.service';
+import { SocketService, PlayerScore } from '../../services/websocket.service';
 import { AsyncPipe } from '@angular/common';
 import { WordleContainerComponent } from '../wordle-container/wordle-container.component';
 import { FormsModule } from '@angular/forms';
 import { WordleyKeyboardComponent } from '../wordley-keyboard/wordley-keyboard.component';
 import { ChatBoxComponent } from '../chat-box/chat-box.component';
+import { ScoreboardComponent } from '../scoreboard/scoreboard.component';
 import { Observable, of } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -18,8 +19,12 @@ import { ActivatedRoute, Router } from '@angular/router';
     FormsModule,
     WordleyKeyboardComponent,
     ChatBoxComponent,
+    ScoreboardComponent,
   ],
   templateUrl: './turdle-room.component.html',
+  host: {
+    class: 'h-full',
+  },
   styleUrl: './turdle-room.component.scss',
 })
 export class TurdleRoom implements OnInit {
@@ -28,6 +33,7 @@ export class TurdleRoom implements OnInit {
   currentWord$: Observable<WordleLetter[]> = of([] as WordleLetter[]);
   lastGuess$: Observable<WordleLetter[]> = of([] as WordleLetter[]);
   previousGuesses$: Observable<WordleLetter[][]> = of([] as WordleLetter[][]);
+  scores$: Observable<PlayerScore[]> = of([] as PlayerScore[]);
 
   constructor(private socketService: SocketService, private router: Router) {}
 
@@ -41,5 +47,6 @@ export class TurdleRoom implements OnInit {
     this.currentWord$ = this.socketService.wordleState$;
     this.lastGuess$ = this.socketService.lastGuess$;
     this.previousGuesses$ = this.socketService.previousGuesses$;
+    this.scores$ = this.socketService.scores$;
   }
 }
