@@ -2,19 +2,7 @@
   @for (row of keyboardLayout$ | async; track row) {
   <div class="flex justify-center">
     @for (key of row; track key) {
-    <div
-      class="flex justify-center items-center w-12 aspect-[1/1.5] text-2xl font-bold rounded-md m-0.5 text-center h-fit"
-      [ngClass]="{
-        'bg-green-600 text-white': key.color === 'green',
-        'bg-yellow-500 text-white': key.color === 'yellow',
-        'bg-gray-500 text-white': key.color === 'black',
-        'bg-gray-300 text-black': key.color === 'white'
-      }"
-    >
-      <span class="text-inherit">
-        {{ key.character }}
-      </span>
-    </div>
+    <wordle-letter class="m-1" [letter]="key"></wordle-letter>
     }
   </div>
   }

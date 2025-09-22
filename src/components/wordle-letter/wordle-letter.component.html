@@ -1,0 +1,20 @@
+<div
+  class="flex justify-center items-center font-bold text-center rounded-lg m-0.5 w-12 aspect-square text-xl h-fit"
+  [ngClass]="{
+    'bg-green-600 shadow-[4px_4px_0_0_#0E8A3C]': letter.color === 'green',
+    'bg-yellow-500 shadow-[4px_4px_0_0_#CA8A04]': letter.color === 'yellow',
+    'bg-gray-500 shadow-[4px_4px_0_0_#5F5F5F]': letter.color === 'black',
+    'bg-gray-200 border-gray-300 shadow-[4px_4px_0_0_#C0C0C0]':
+      letter.color === 'white'
+  }"
+>
+  <span
+    class="uppercase"
+    [ngClass]="{
+      'text-white': letter.color !== 'white',
+      'text-black': letter.color === 'white'
+    }"
+  >
+    {{ letter.character }}
+  </span>
+</div>

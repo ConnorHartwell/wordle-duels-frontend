@@ -147,7 +147,6 @@ export class SocketService {
         break;
       case 'gameWon':
         this.lastGuess$.next([]);
-        this.previousGuesses$.next([]);
         break;
       case 'scores':
         const scores = JSON.parse(String(data.message)) as PlayerScore[];

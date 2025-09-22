@@ -1,4 +1,4 @@
-import { AsyncPipe, NgClass } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import {
   Letter,
@@ -7,13 +7,14 @@ import {
 } from '../../services/wordle.service';
 import { Observable, map, of, tap } from 'rxjs';
 import { SocketService } from '../../services/websocket.service';
+import { WordleLetterComponent } from '../wordle-letter/wordle-letter.component';
 
 @Component({
   selector: 'wordley-keyboard',
   standalone: true,
   templateUrl: './wordley-keyboard.component.html',
   styleUrl: './wordley-keyboard.component.scss',
-  imports: [NgClass, AsyncPipe],
+  imports: [AsyncPipe, WordleLetterComponent],
 })
 export class WordleyKeyboardComponent implements OnInit {
   keyboardLayout$: Observable<Letter[][]> = of([] as Letter[][]);
