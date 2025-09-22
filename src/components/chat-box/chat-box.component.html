@@ -1,12 +1,14 @@
-<div class="flex flex-col h-full w-60 bg-white rounded-xl">
-  <div class="p-3 h-full flex flex-col-reverse overflow-scroll">
+<div class="flex flex-col h-full">
+  <div
+    class="p-3 h-full flex flex-col-reverse overflow-scroll bg-white rounded-lg shadow-[4px_4px_0_0_#C0C0C0] border-b-2 border-gray-400"
+  >
     @for (message of messages$ | async; track $index) {
     <p>{{ message.userName }}: {{ message.message }}</p>
     }
   </div>
-  <div class="p-2 w-full">
+  <div class="pt-4">
     <input
-      class="p-2 border w-full rounded-xl border-black h-10"
+      class="w-full rounded-lg h-10 bg-white shadow-[4px_4px_0_0_#C0C0C0] border-b-2 border-gray-400 font-bold"
       type="text"
       [(ngModel)]="textInput"
       (keypress)="handleKeyPress($event)"

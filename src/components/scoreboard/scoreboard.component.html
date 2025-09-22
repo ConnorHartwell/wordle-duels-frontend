@@ -1,9 +1,9 @@
-<div class="bg-white rounded-xl p-4 h-full">
-  <h2 class="text-xl font-bold text-center mb-4 text-gray-800">Scoreboard</h2>
+<div class="p-4 h-full">
+  <h2 class="text-3xl permanent-marker-regular text-center mb-4 text-white">SCORES</h2>
   <div class="space-y-2">
     @for (player of (scores$ | async) || []; track player.username) {
-      <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg border">
-        <span class="font-medium text-gray-700">{{ player.username }}</span>
+      <div class="flex justify-between items-center p-3 rounded-lg shadow-[4px_4px_0_0_#C0C0C0] border-b-2 border-gray-400" style="background-color: #e3e3e1">
+        <span class="font-bold text-black">{{ player.username }}</span>
         <span class="font-bold text-lg text-green-600">{{ player.score }}</span>
       </div>
     }

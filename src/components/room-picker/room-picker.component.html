@@ -3,7 +3,7 @@
     <div>
       <h2 class="permanent-marker-regular text-white">Name:</h2>
       <input
-        class="p-2 border w-full rounded-xl border-black h-10"
+        class="p-2 w-full rounded-lg h-10 bg-gray-200 shadow-[4px_4px_0_0_#C0C0C0] border-b-2 border-gray-400 font-bold"
         type="text"
         [(ngModel)]="name"
         maxlength="15"
@@ -12,13 +12,13 @@
     <div>
       <h2 class="permanent-marker-regular text-white">Room Code:</h2>
       <input
-        class="p-2 border w-full rounded-xl border-black h-10"
+        class="p-2 w-full rounded-lg h-10 bg-gray-200 shadow-[4px_4px_0_0_#C0C0C0] border-b-2 border-gray-400 font-bold"
         type="text"
         [(ngModel)]="roomCode"
       />
     </div>
     <button
-      class="permanent-marker-regular mt-10 h-full p-2 rounded-xl cursor-pointer bg-green-500"
+      class="permanent-marker-regular mt-10 h-full p-2 rounded-lg cursor-pointer bg-green-600 shadow-[4px_4px_0_0_#0E8A3C] border-b-2 border-gray-400 font-bold text-white"
       (click)="joinRoom()"
     >
       JOIN ROOM >>

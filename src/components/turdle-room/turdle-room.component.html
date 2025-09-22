@@ -1,26 +1,29 @@
 <div class="flex h-full gap-5">
+  <scoreboard class="fixed top-4 left-4 w-64 z-10" [scores$]="scores$"></scoreboard>
+
   <div
-    class="flex flex-col gap-2 items-center bg-white justify-between rounded-xl px-5 h-[80%]"
+    class="flex gap-5 rounded-lg p-5 h-[80%] shadow-[4px_4px_0_0_#C0C0C0] border-b-2 border-gray-400 w-full"
+    style="background-color: #e3e3e1"
   >
-    <div class="overflow-auto flex flex-col justify-start py-4 gap-2 min-h-0">
-      <div class="border-b-black border-b-1 pb-5">
+    <div class="flex flex-col gap-2 items-center justify-between flex-1">
+      <div class="overflow-auto flex flex-col justify-start py-4 gap-2 min-h-0">
+        <div class="border-b-black border-b-1 pb-5">
+          <wordle-container
+            [letters]="(currentWord$ | async) || []"
+          ></wordle-container>
+        </div>
+        @for (guess of (previousGuesses$ | async) || []; track $index) {
+        <wordle-container [letters]="guess"></wordle-container>
+        }
         <wordle-container
-          [letters]="(currentWord$ | async) || []"
+          [letters]="(lastGuess$ | async) || []"
         ></wordle-container>
       </div>
-      @for (guess of (previousGuesses$ | async) || []; track $index) {
-      <wordle-container [letters]="guess"></wordle-container>
-      }
-      <wordle-container
-        [letters]="(lastGuess$ | async) || []"
-      ></wordle-container>
+      <div class="flex-shrink-0">
+        <wordley-keyboard></wordley-keyboard>
+      </div>
     </div>
-    <div class="flex-shrink-0">
-      <wordley-keyboard></wordley-keyboard>
-    </div>
-  </div>
-  <div class="flex flex-col gap-5 h-[80%]">
-    <chat-box class="flex-1"></chat-box>
-    <scoreboard class="w-64 flex-shrink-0" [scores$]="scores$"></scoreboard>
+
+    <chat-box class="w-60"></chat-box>
   </div>
 </div>
