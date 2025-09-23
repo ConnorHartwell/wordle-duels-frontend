@@ -1,39 +1,8 @@
 import { Injectable } from '@angular/core';
-import {
-  Letter,
-  WordleLetter,
-  WordleService,
-  LetterColor,
-} from './wordle.service';
+import { WordleLetter, LetterColor } from './wordle.service';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { ChatMessage } from '../components/chat-box/chat-box.component';
-// const mockData = [
-//   {
-//     index: 0,
-//     character: 'd',
-//     color: 'black',
-//   },
-//   {
-//     index: 1,
-//     character: 'u',
-//     color: 'black',
-//   },
-//   {
-//     index: 2,
-//     character: 'm',
-//     color: 'black',
-//   },
-//   {
-//     index: 3,
-//     character: 'm',
-//     color: 'black',
-//   },
-//   {
-//     index: 4,
-//     character: 'y',
-//     color: 'green',
-//   },
-// ];
+
 type MessageType =
   | 'chat-message'
   | 'bestGuess'
@@ -81,7 +50,7 @@ export class SocketService {
 
   private async establishConnection(): Promise<WebSocket> {
     return new Promise(function (resolve, reject) {
-      const server = new WebSocket('ws://localhost:443');
+      const server = new WebSocket('ws://34.251.153.201:443');
       server.onopen = function (ws) {
         resolve(server);
       };

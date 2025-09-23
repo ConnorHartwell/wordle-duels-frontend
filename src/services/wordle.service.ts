@@ -24,11 +24,6 @@ export class WordleService {
     this.letterStates.next(this.getDefaultLetters());
   }
 
-  private getDefaultAvailableKeys(): Letter[] {
-    const keyboardKeys = this.keyboardStructure.flatMap((x) => x);
-    return keyboardKeys.map((x) => ({ character: x, color: 'white' }));
-  }
-
   public setKeyboardLayout(keyboardMap: Map<string, LetterColor>): Letter[][] {
     if (keyboardMap && keyboardMap.size > 0) {
       return this.keyboardStructure.map((keyRow) =>
