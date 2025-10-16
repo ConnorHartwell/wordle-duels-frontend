@@ -50,7 +50,7 @@ export class SocketService {
 
   private async establishConnection(): Promise<WebSocket> {
     return new Promise(function (resolve, reject) {
-      const server = new WebSocket('ws://34.251.153.201:443');
+      const server = new WebSocket('wss://34.251.153.201:443');
       server.onopen = function (ws) {
         resolve(server);
       };
