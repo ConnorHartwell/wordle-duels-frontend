@@ -1,11 +1,9 @@
-import { AsyncPipe } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, computed, effect } from '@angular/core';
 import {
   Letter,
   LetterColor,
   WordleService,
 } from '../../services/wordle.service';
-import { Observable, map, of, tap } from 'rxjs';
 import { SocketService } from '../../services/websocket.service';
 import { WordleLetterComponent } from '../wordle-letter/wordle-letter.component';
 
@@ -14,23 +12,30 @@ import { WordleLetterComponent } from '../wordle-letter/wordle-letter.component'
   standalone: true,
   templateUrl: './wordley-keyboard.component.html',
   styleUrl: './wordley-keyboard.component.scss',
-  imports: [AsyncPipe, WordleLetterComponent],
+  imports: [WordleLetterComponent],
 })
-export class WordleyKeyboardComponent implements OnInit {
-  keyboardLayout$: Observable<Letter[][]> = of([] as Letter[][]);
+export class WordleyKeyboardComponent {
+  @Input() lastPressedKey: string = '';
+  @Output() keyClick = new EventEmitter<string>();
+  keyboardLayout = computed(() =>
+    this.wordleService.setKeyboardLayout(this.socketService.keyboardState())
+  );
+  animatingKey: string | null = null;
 
   constructor(
     private socketService: SocketService,
     private wordleService: WordleService
-  ) {}
+  ) {
+    effect(() => {
+      const key = this.lastPressedKey;
+      if (key) {
+        this.animatingKey = key;
+        setTimeout(() => this.animatingKey = null, 150);
+      }
+    });
+  }
 
-  ngOnInit(): void {
-    console.log('init');
-    this.keyboardLayout$ = this.socketService.keyboardState$.pipe(
-      tap((keyboardMap) => console.log(keyboardMap)),
-      map((keyboardMap: Map<string, LetterColor>) =>
-        this.wordleService.setKeyboardLayout(keyboardMap)
-      )
-    );
+  onKeyClick(key: string): void {
+    this.keyClick.emit(key);
   }
 }

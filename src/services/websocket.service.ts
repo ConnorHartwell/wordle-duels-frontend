@@ -1,6 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { WordleLetter, LetterColor } from './wordle.service';
-import { BehaviorSubject, Subject } from 'rxjs';
 import { ChatMessage } from '../components/chat-box/chat-box.component';
 
 type MessageType =
@@ -8,7 +7,8 @@ type MessageType =
   | 'bestGuess'
   | 'keyboardLayout'
   | 'lastGuess'
-  | 'previousGuesses'
+  | 'player1Guesses'
+  | 'player2Guesses'
   | 'gameWon'
   | 'scores'
   | 'joinRoom';
@@ -28,18 +28,14 @@ interface Message {
 @Injectable({ providedIn: 'root' })
 export class SocketService {
   socket: Promise<WebSocket>;
-  public wordleState$: Subject<WordleLetter[]> = new Subject();
-  public keyboardState$: Subject<Map<string, LetterColor>> = new Subject();
-  public lastGuess$: Subject<WordleLetter[]> = new BehaviorSubject(
-    [] as WordleLetter[]
-  );
-  public previousGuesses$: Subject<WordleLetter[][]> = new BehaviorSubject(
-    [] as WordleLetter[][]
-  );
-  public scores$: Subject<PlayerScore[]> = new BehaviorSubject(
-    [] as PlayerScore[]
-  );
-  public messages$: Subject<ChatMessage> = new Subject();
+  public wordleState = signal<WordleLetter[]>([]);
+  public keyboardState = signal<Map<string, LetterColor>>(new Map());
+  public lastGuess = signal<WordleLetter[]>([]);
+  public player1Guesses = signal<WordleLetter[][]>([]);
+  public player2Guesses = signal<WordleLetter[][]>([]);
+  public scores = signal<PlayerScore[]>([]);
+  public messages = signal<ChatMessage[]>([]);
+  public gameWon = signal<boolean>(false);
 
   private name: string;
   private roomCode: string;
@@ -88,15 +84,17 @@ export class SocketService {
   }
 
   private receiveMessage(data: Message) {
-    console.log(data);
     switch (data.type) {
       case 'chat-message':
         const { userName, message } = data;
-        this.messages$.next({ userName, message } as ChatMessage);
+        this.messages.update((msgs) => [
+          ...msgs,
+          { userName, message } as ChatMessage,
+        ]);
         break;
       case 'bestGuess':
         const letterStates = JSON.parse(String(data.message));
-        this.wordleState$.next(letterStates);
+        this.wordleState.set(letterStates);
         break;
       case 'keyboardLayout':
         const keyboardData = JSON.parse(String(data.message)) as Record<
@@ -104,22 +102,28 @@ export class SocketService {
           LetterColor
         >;
         const keyboardMap = new Map(Object.entries(keyboardData));
-        this.keyboardState$.next(keyboardMap);
+        this.keyboardState.set(keyboardMap);
         break;
       case 'lastGuess':
         const lastGuess = JSON.parse(String(data.message));
-        this.lastGuess$.next(lastGuess);
+        // this.lastGuess.set(lastGuess);
         break;
-      case 'previousGuesses':
-        const previousGuesses = JSON.parse(String(data.message));
-        this.previousGuesses$.next(previousGuesses);
+      case 'player1Guesses':
+        const player1Guesses = JSON.parse(String(data.message));
+        this.player1Guesses.set(player1Guesses);
+        break;
+      case 'player2Guesses':
+        const player2Guesses = JSON.parse(String(data.message));
+        this.player2Guesses.set(player2Guesses);
         break;
       case 'gameWon':
-        this.lastGuess$.next([]);
+        this.gameWon.set(true);
+        this.lastGuess.set([]);
+        setTimeout(() => this.gameWon.set(false), 600);
         break;
       case 'scores':
         const scores = JSON.parse(String(data.message)) as PlayerScore[];
-        this.scores$.next(scores);
+        this.scores.set(scores);
         break;
     }
   }

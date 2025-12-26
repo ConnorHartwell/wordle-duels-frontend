@@ -1,11 +1,13 @@
 <div
-  class="flex justify-center items-center font-bold text-center rounded-lg m-0.5 w-12 aspect-square text-xl h-fit"
+  class="flex justify-center items-center font-bold text-center rounded-lg m-0.5 w-12 aspect-square text-xl h-fit transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
   [ngClass]="{
     'bg-green-600 shadow-[4px_4px_0_0_#0E8A3C]': letter.color === 'green',
     'bg-yellow-500 shadow-[4px_4px_0_0_#CA8A04]': letter.color === 'yellow',
     'bg-gray-500 shadow-[4px_4px_0_0_#5F5F5F]': letter.color === 'black',
     'bg-white border-gray-300 shadow-[4px_4px_0_0_#C0C0C0]':
-      letter.color === 'white'
+      letter.color === 'white',
+    'animate-flip': shouldFlip,
+    'animate-pop': shouldPop
   }"
 >
   <span

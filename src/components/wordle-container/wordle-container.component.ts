@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { WordleLetter } from '../../services/wordle.service';
 import { WordleLetterComponent } from '../wordle-letter/wordle-letter.component';
 
@@ -9,6 +9,25 @@ import { WordleLetterComponent } from '../wordle-letter/wordle-letter.component'
   standalone: true,
   imports: [WordleLetterComponent],
 })
-export class WordleContainerComponent {
+export class WordleContainerComponent implements OnChanges {
   @Input({ required: true }) public letters: WordleLetter[];
+  @Input() public shouldShake: boolean = false;
+  @Input() public shouldBounce: boolean = false;
+
+  public isShaking = false;
+  public isBouncing = false;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    // Trigger shake animation when shouldShake input changes to true
+    if (changes['shouldShake'] && changes['shouldShake'].currentValue) {
+      this.isShaking = true;
+      setTimeout(() => this.isShaking = false, 400);
+    }
+
+    // Trigger bounce animation when shouldBounce input changes to true
+    if (changes['shouldBounce'] && changes['shouldBounce'].currentValue) {
+      this.isBouncing = true;
+      setTimeout(() => this.isBouncing = false, 600);
+    }
+  }
 }

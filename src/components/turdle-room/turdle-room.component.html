@@ -1,32 +1,63 @@
-<div class="flex h-full gap-5">
-  <scoreboard
-    class="fixed top-4 left-4 w-64 z-10"
-    [scores$]="scores$"
-  ></scoreboard>
+<div class="flex flex-col h-full gap-5">
+  <!-- Best Guess at Top Center -->
+  @if (hasCurrentWord()) {
+  <div class="flex justify-center pt-4">
+    <div class="rounded-md p-6" style="background-color: #f5f5f4">
+      <wordle-container [letters]="currentWord()"></wordle-container>
+    </div>
+  </div>
+  }
 
-  <div
-    class="flex gap-5 rounded-lg p-5 h-[80%] shadow-[4px_4px_0_0_#C0C0C0] w-full"
-    style="background-color: #e3e3e1"
-  >
+  <div class="flex gap-8 items-start justify-center flex-1">
+    <!-- My Board (Left) -->
     <div class="flex flex-col gap-2 items-center justify-between flex-1">
-      <div class="overflow-auto flex flex-col justify-start py-4 gap-2 min-h-0">
-        <div class="border-b-black border-b-1 pb-5">
+      <div class="rounded-md p-6 flex flex-col gap-2 items-center justify-between flex-1 w-full" style="background-color: #f5f5f4">
+        <h2 class="text-xl font-bold">{{ myName() }}</h2>
+        @if (myGuesses().length > 0 || lastGuess().length > 0) {
+        <div
+          class="overflow-auto flex flex-col justify-start gap-2 flex-1 min-h-0"
+        >
+          @if (myGuesses().length > 0) { @for (guess of myGuesses();
+          track $index) {
+          <wordle-container [letters]="guess"></wordle-container>
+          } } @if(lastGuess().length > 0) {
           <wordle-container
-            [letters]="(currentWord$ | async) || []"
+            [letters]="lastGuess()"
+            [shouldBounce]="gameWon()"
+          ></wordle-container>
+          }
+          <wordle-container
+            [letters]="localInput()"
+            [shouldShake]="shouldShake"
           ></wordle-container>
         </div>
-        @for (guess of (previousGuesses$ | async) || []; track $index) {
-        <wordle-container [letters]="guess"></wordle-container>
-        }
+        } @else {
         <wordle-container
-          [letters]="(lastGuess$ | async) || []"
+          [letters]="localInput()"
+          [shouldShake]="shouldShake"
         ></wordle-container>
-      </div>
-      <div class="flex-shrink-0">
-        <wordley-keyboard></wordley-keyboard>
+        }
+        <wordley-keyboard
+          (keyClick)="handleKeyInput($event)"
+          [lastPressedKey]="lastPressedKey()"
+        ></wordley-keyboard>
       </div>
     </div>
 
-    <chat-box class="w-60"></chat-box>
+    <!-- Other Player Board (Right) -->
+    <div class="flex flex-col gap-2 items-center justify-between flex-1">
+      <div class="rounded-md p-6 flex flex-col gap-2 items-center justify-start flex-1 w-full" style="background-color: #f5f5f4">
+        <h2 class="text-xl font-bold">{{ otherName() }}</h2>
+        @if (otherGuesses().length > 0) {
+        <div
+          class="overflow-auto flex flex-col justify-start gap-2 flex-1 min-h-0 w-full"
+        >
+          @for (guess of otherGuesses(); track $index) {
+          <wordle-container [letters]="guess"></wordle-container>
+          }
+        </div>
+        }
+      </div>
+    </div>
   </div>
 </div>

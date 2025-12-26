@@ -2,9 +2,9 @@
   <div
     class="p-3 h-full flex flex-col-reverse overflow-scroll bg-white rounded-lg shadow-[4px_4px_0_0_#C0C0C0] border-b-2 border-gray-400"
   >
-    @for (message of messages$ | async; track $index) {
-    <p>{{ message.userName }}: {{ message.message }}</p>
-    }
+    <!-- @for (message of messages(); track $index) { -->
+    <!-- <p class="animate-slideIn">{{ message.userName }}: {{ message.message }}</p>
+    } -->
   </div>
   <div class="pt-4">
     <input

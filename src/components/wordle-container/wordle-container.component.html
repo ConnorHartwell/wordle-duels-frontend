@@ -1,4 +1,8 @@
-<div class="flex flex-row justify-center">
+<div
+  class="flex flex-row justify-center"
+  [class.animate-shake]="isShaking"
+  [class.animate-bounce]="isBouncing"
+>
   @for (letter of letters; track $index) {
   <wordle-letter class="p-0.5" [letter]="letter"></wordle-letter>
   }

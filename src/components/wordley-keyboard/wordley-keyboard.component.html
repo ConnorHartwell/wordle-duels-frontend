@@ -1,8 +1,13 @@
 <div class="flex flex-col gap-1">
-  @for (row of keyboardLayout$ | async; track row) {
+  @for (row of keyboardLayout(); track row) {
   <div class="flex justify-center">
     @for (key of row; track key) {
-    <wordle-letter class="m-1" [letter]="key"></wordle-letter>
+    <wordle-letter
+      class="m-1 cursor-pointer"
+      [class.animate-pop]="animatingKey === key.character"
+      [letter]="key"
+      (click)="onKeyClick(key.character)"
+    ></wordle-letter>
     }
   </div>
   }
